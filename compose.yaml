@@ -19,7 +19,7 @@ services:
 
   traefik:
     container_name: reverse-proxy-traefik
-    image: traefik:v3.7
+    image: traefik:v3.8
     restart: unless-stopped
     depends_on:
       - socket-proxy
