@@ -1,5 +1,8 @@
 # reverse-proxy
 
+Ce dépôt fait partie de [la plateforme SuiteCRM](https://github.com/david-grosskost/suite-manager/blob/main/docs/plateforme.md) :
+la page à lire en premier. Il sert aussi à tout autre projet Docker de la machine.
+
 Reverse proxy [Traefik](https://doc.traefik.io/traefik/) partagé par tous les projets Docker
 d'une machine, en HTTPS partout, avec un pare-feu applicatif (WAF) devant chaque site.
 

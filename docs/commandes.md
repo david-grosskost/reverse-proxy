@@ -99,5 +99,6 @@ Utiles surtout pour développer le projet (voir [Développement](developpement.m
 | Commande | Rôle |
 |---|---|
 | `make git@hooks` | active les hooks Git du dépôt et installe gitleaks et shellcheck ; `app@install` le fait en local |
+| `make git@chmod` | rend exécutables dans Git tous les scripts suivis ; à lancer après `git add` d'un nouveau script |
 | `make git@gitleaks` | télécharge seulement gitleaks, dans sa version fixée, dans `.tools/bin/` |
 | `make git@shellcheck` | télécharge seulement shellcheck, dans sa version fixée, dans `.tools/bin/` |
