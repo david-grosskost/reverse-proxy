@@ -131,7 +131,7 @@ Une commande `make <domaine>@<action>` lance `.make/scripts/<domaine>/<action>.s
    ```bash
    chmod +x .make/scripts/app/version.sh
    git add .make/scripts/app/version.sh
-   git update-index --chmod=+x .make/scripts/app/version.sh
+   make git@chmod
    ```
 
 3. Déclarer la cible dans `.make/<domaine>.mk` (nouveau fichier pour un nouveau domaine),
@@ -191,8 +191,8 @@ git add --renormalize . && git status
 ```
 
 Sous Windows, le droit d'exécution n'existe pas dans le système de fichiers : il est
-stocké dans Git, d'où `git update-index --chmod=+x`. La vérification `scripts.sh` le
-rappelle si on l'oublie.
+stocké dans Git, d'où `make git@chmod`. La vérification `scripts.sh` le rappelle si on
+l'oublie.
 
 `.shellcheckrc` permet à shellcheck de suivre le `. "$(dirname "$0")/../lib.sh"` de chaque
 script, et donc de connaître les fonctions de `lib.sh`.

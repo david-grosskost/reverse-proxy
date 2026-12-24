@@ -60,6 +60,9 @@ Le script n'est pas exécutable. Vérifier le mode dans Git (`100755` attendu) :
 git ls-files -s .make/scripts | grep -v 100755
 ```
 
+`make git@chmod` les corrige dans Git ; il reste à commiter. Sous Linux, `chmod +x <fichier>`
+aussi.
+
 ## Certificats en local
 
 ### Le navigateur affiche un avertissement de sécurité
@@ -239,7 +242,7 @@ courants :
 | Message | Correction |
 |---|---|
 | `message refusé` | réécrire le message au format `type(portée): description` ([Développement](developpement.md#format-des-commits)) |
-| `non exécutable dans Git (100644)` | `git update-index --chmod=+x <fichier>` |
+| `non exécutable dans Git (100644)` | `make git@chmod` |
 | `fichier sensible, à ne jamais commiter` | `git rm --cached <fichier>` |
 | `gitleaks introuvable` / `shellcheck introuvable` | `make git@hooks` |
 | un secret détecté par gitleaks | retirer le secret du fichier ; s'il a déjà été commité, le considérer comme compromis et le changer |
