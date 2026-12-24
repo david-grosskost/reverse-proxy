@@ -73,6 +73,13 @@ La commande vérifie deux choses, dans cet ordre, et dit laquelle échoue :
 2. une attaque (`/.env`) est refusée avec un `403`. Un autre code signifie qu'elle n'a pas été
    bloquée : voir le [dépannage](depannage.md#le-waf-ne-bloque-pas).
 
+Pour un site en prod :
+
+- **la lancer depuis un PC, pas depuis un de nos serveurs** : leurs adresses sont sur la liste
+  d'autorisation de CrowdSec. De là, elle répond `attaque NON BLOQUÉE` alors que le pare-feu
+  marche ;
+- **ne la lancer qu'une fois** : des attaques répétées feraient bloquer l'adresse du PC.
+
 ```bash
 make waf@metrics
 ```

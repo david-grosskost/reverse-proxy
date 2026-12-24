@@ -31,5 +31,6 @@ info "Page normale acceptée : https://$host/ a répondu $page."
 
 attack="$(status /.env)"
 [ "$attack" = 403 ] \
-  || die "waf@test : attaque NON BLOQUÉE, https://$host/.env a répondu $attack au lieu de 403 — voir « make app@logs SERVICE=crowdsec »"
+  || die "waf@test : attaque NON BLOQUÉE, https://$host/.env a répondu $attack au lieu de 403 — voir « make app@logs SERVICE=crowdsec »
+  Lancé depuis un de nos serveurs ? Son adresse est autorisée dans CrowdSec : refaire le test depuis un PC, une seule fois."
 info "WAF actif : https://$host/.env bloqué (403)."
