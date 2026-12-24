@@ -78,13 +78,34 @@ qu'en local.
 - des images Docker des fichiers compose (`build(deps): …`) ;
 - des actions GitHub utilisées par les workflows (`ci(deps): …`).
 
-Il ouvre une pull request par mise à jour, avec un message de commit déjà conforme. Avant
+Il ouvre une pull request par mise à jour (une seule pour Traefik et CrowdSec), avec un message de commit déjà conforme. Avant
 de l'accepter, lire les notes de version (Traefik et CrowdSec changent parfois leurs
 options), puis, après le merge, `git pull` et `make app@update` sur chaque machine.
 
 Les versions du plugin CrowdSec de Traefik (`--experimental.plugins.bouncer.version`) et
 des outils (mkcert, gitleaks, shellcheck) ne sont pas suivies par Dependabot : les mettre à
 jour à la main.
+
+### Traefik, CrowdSec et le plugin : ensemble
+
+Trois versions dépendent les unes des autres et se mettent à jour dans **une seule** pull
+request, un commit par ligne, dans cet ordre :
+
+| Ordre | Quoi | Où |
+|---|---|---|
+| 1 | plugin CrowdSec de Traefik | `--experimental.plugins.bouncer.version`, dans `compose.local.yaml` **et** `compose.prod.yaml` |
+| 2 | Traefik | `compose.yaml` |
+| 3 | CrowdSec | `compose.yaml` |
+
+Le plugin passe en premier : ses nouvelles versions acceptent l'ancien CrowdSec, alors qu'un
+nouveau CrowdSec peut refuser ce qu'envoie un ancien plugin, et donc bloquer des visiteurs (voir
+[Dépannage](depannage.md#tous-les-sites-répondent-403-après-une-mise-à-jour)).
+
+Dependabot regroupe Traefik et CrowdSec dans une même pull request (groupe `proxy`), mais **ne
+voit pas la version du plugin**. Ne jamais fusionner sa pull request seule : la prendre comme un
+rappel, chercher la dernière version stable du plugin
+([versions](https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin/releases)), et
+essayer en local après chaque étape : une page normale, `make waf@test`, un envoi de fichier.
 
 ## Ajouter une commande
 

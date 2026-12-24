@@ -131,7 +131,7 @@ Le réseau partagé n'existe pas encore : démarrer le reverse proxy d'abord
 
 ### Le WAF ne bloque pas
 
-`make waf@test` répond autre chose que `403` :
+`make waf@test` indique `attaque NON BLOQUÉE` ou `site injoignable`, avec le code reçu :
 
 | Code | Cause probable |
 |---|---|
@@ -153,6 +153,43 @@ dans `make app@status`) : attendre une trentaine de secondes avant `make waf@tes
 `cscli bouncers list` affiche une colonne *Last API pull* vide tant qu'aucun site n'est
 branché sur le proxy : le plugin de Traefik ne contacte CrowdSec que lorsqu'un site
 l'utilise. Lancer un projet, par exemple [whoami](projets.md#exemple--whoami).
+
+### Tous les sites répondent 403 après une mise à jour
+
+`make waf@test` indique `page normale BLOQUÉE`, alors que `make waf@decisions` ne montre pas
+l'adresse du visiteur : ce ne sont pas des adresses bannies, CrowdSec refuse les requêtes
+elles-mêmes. Confirmer dans ses journaux :
+
+```bash
+docker logs --since 10m reverse-proxy-crowdsec 2>&1 | grep 'protocol error'
+# → protocol error malformed_uri (unexpected scheme "https"), dropping request
+```
+
+Le plugin de Traefik et CrowdSec ne se comprennent plus. Cas connu : CrowdSec 1.8.3 ou plus
+récent avec un plugin plus ancien que v1.8.4, quand une redirection (`redirectScheme`,
+`redirectRegex`) est placée avant le plugin. Celui-ci envoie alors l'adresse complète
+(`https://site/page`) au lieu du chemin (`/page`), et CrowdSec la refuse.
+
+Revenir aussitôt aux versions précédentes (`<commit>` : celui d'avant la mise à jour, voir
+`git log --oneline`), puis vérifier :
+
+```bash
+git checkout <commit> && make app@start
+make waf@test                              # en prod : SITE=monsite.example.com
+```
+
+Ensuite, à tête reposée, mettre à jour les trois versions
+[ensemble et dans l'ordre](developpement.md#traefik-crowdsec-et-le-plugin--ensemble).
+Une fois la correction fusionnée : `git checkout main && git pull && make app@update`.
+
+### Un très gros formulaire répond 403
+
+Depuis CrowdSec 1.8.3, une requête de plus de 1 000 champs est refusée : le WAF n'inspecte pas
+les champs suivants, qui servaient à le contourner. Ses journaux indiquent
+`protocol error too_many_args`. PHP a la même limite par défaut (`max_input_vars`) et ignorait
+déjà la suite du formulaire. Pour un site qui en a vraiment besoin, la limite se change avec
+`SetArgumentsLimit` dans une configuration AppSec
+([documentation](https://docs.crowdsec.net/docs/appsec/hooks)).
 
 ### Changer la clé CrowdSec
 
