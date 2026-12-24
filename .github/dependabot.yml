@@ -9,6 +9,13 @@ updates:
     commit-message:
       prefix: build
       include: scope
+    groups:
+      # Updated together, along with the bouncer plugin, whose version
+      # Dependabot does not see (docs/developpement.md).
+      proxy:
+        patterns:
+          - traefik
+          - crowdsecurity/crowdsec
 
   - package-ecosystem: github-actions
     directory: /

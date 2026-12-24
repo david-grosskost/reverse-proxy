@@ -66,8 +66,12 @@ make waf@test                              # en local
 make waf@test SITE=monsite.example.com     # en prod
 ```
 
-La commande demande `/.env` au site et attend un `403`. Un autre code signifie que la
-requête n'a pas été bloquée : voir le [dépannage](depannage.md#le-waf-ne-bloque-pas).
+La commande vérifie deux choses, dans cet ordre, et dit laquelle échoue :
+
+1. une page normale (`/`) n'est pas bloquée. Sinon, le WAF bloque les visiteurs : voir le
+   [dépannage](depannage.md#tous-les-sites-répondent-403-après-une-mise-à-jour) ;
+2. une attaque (`/.env`) est refusée avec un `403`. Un autre code signifie qu'elle n'a pas été
+   bloquée : voir le [dépannage](depannage.md#le-waf-ne-bloque-pas).
 
 ```bash
 make waf@metrics

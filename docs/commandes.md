@@ -79,7 +79,7 @@ Voir la page [WAF](waf.md) pour le fonctionnement.
 
 | Commande | Rôle |
 |---|---|
-| `make waf@test` | envoie une attaque typique (`/.env`) et vérifie qu'elle est bloquée (403) |
+| `make waf@test` | vérifie qu'une page normale (`/`) n'est pas bloquée, puis qu'une attaque typique (`/.env`) l'est (403) |
 | `make waf@decisions` | liste les adresses bloquées, avec la raison et la durée restante |
 | `make waf@unban IP=…` | débloque une adresse (la sienne, après un faux positif par exemple) |
 | `make waf@metrics` | ce que CrowdSec a analysé : requêtes vérifiées et bloquées, lignes de journal lues, scénarios déclenchés |
